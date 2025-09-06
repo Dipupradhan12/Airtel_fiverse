@@ -4,11 +4,15 @@ test('main polygon creation', async ({ page }) => {
   await login (page);
   await page.getByRole('button', { name: 'Order Management' }).click();
   await page.getByRole('button', { name: 'Create Order' }).click();
-  await page.getByRole('textbox', { name: 'Enter Locality Name' }).fill('Fiverse1 polygon');
+  await page.getByRole('textbox', { name: 'Enter Locality Name' }).fill('Fiverse2 polygon');
   await page.getByRole('dialog').getByRole('button', { name: 'Submit' }).click();
+  await page.waitForTimeout(2000)
   await page.getByRole('button', { name: 'Start Main Polygon' }).click();
+  await page.locator('button[title="Toggle fullscreen view"].MapTools_all_control__1y9EF').click();
   await page.waitForTimeout(2000);
-const mapInfo = await page.evaluate(() => {
+  await page.getByPlaceholder("Search by Place").fill('28.544679,77.336989');
+  await page.waitForTimeout(2000);
+  const mapInfo = await page.evaluate(() => {
     return {
       mapInstance: window.mapInstance ? Object.keys(window.mapInstance) : null,
       L: window.L ? Object.keys(window.L) : null,
@@ -21,28 +25,33 @@ const mapInfo = await page.evaluate(() => {
     const zoomIn = document.querySelector('.leaflet-control-zoom-in') || 
                    document.querySelector('.map-zoom-in') ||
                    document.querySelector('[aria-label="Zoom in"]');
-    if (zoomIn) {
-      for (let i = 0; i < 10; i++) {
-        zoomIn.click();
-        new Promise(resolve => setTimeout(resolve, 300));
-      }
-    } else {
-      console.error('No zoom controls found');
-    }
+    // if (zoomIn) {
+    //   for (let i = 0; i < 10; i++) {
+    //     zoomIn.click();
+    //     new Promise(resolve => setTimeout(resolve, 300));
+    //   }
+    // } else {
+    //   console.error('No zoom controls found');
+    // }
   });
- const polygonPixels = [
-    { x: 600, y: 400 },
-    { x: 730, y: 410 },
-    { x: 720, y: 530 }, 
-    { x: 590, y: 520 },
-    { x: 600, y: 400 }  
-  ];
-for (const point of polygonPixels) {
-  await page.mouse.click(point.x, point.y);
-  await page.waitForTimeout(300);
-}
-const last = polygonPixels[polygonPixels.length - 1];
-await page.mouse.dblclick(last.x, last.y);
+  await name(page)
+// const polygonPixels = [
+//   { x: 400, y: 200 }, // top-left
+//   { x: 800, y: 220 }, // top-middle-right
+//   { x: 1000, y: 300 }, // top-right
+//   { x: 950, y: 500 },  // mid-right
+//   { x: 850, y: 650 },  // bottom-right
+//   { x: 600, y: 700 },  // bottom-middle
+//   { x: 350, y: 650 },  // bottom-left
+//   { x: 300, y: 450 },  // mid-left
+//   { x: 400, y: 200 }   // back to start (close polygon)
+// ];
+// for (const point of polygonPixels) {
+//   await page.mouse.click(point.x, point.y);
+//   await page.waitForTimeout(300);
+// }
+// const last = polygonPixels[polygonPixels.length - 1];
+// await page.mouse.dblclick(last.x, last.y);
 await page.getByRole('textbox', { name: 'Projected Household Count' }).click();
 await page.getByRole('textbox', { name: 'Projected Household Count' }).fill('13');
 await page.getByRole('textbox', { name: 'Projected Home Pass Count' }).click();

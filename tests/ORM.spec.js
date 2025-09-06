@@ -7,7 +7,7 @@ test('Assign user dynamically for 5 rows', async ({ page }) => {
   await page.getByRole('button', { name: 'Order Management' }).click();
   await page.getByText('Assigned').click();
 
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 5; i++) {
     // Click first column of the first row (excluding header)
     await page.getByRole('row').nth(1).getByRole('cell').first().click();
 

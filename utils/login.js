@@ -1,9 +1,9 @@
 // utils/login.js
 export async function login(page) {
-  await page.goto('https://fiverseuat.airtel.com/devweb/');
+  await page.goto('https://fiverseuat.airtel.com/qaweb/');
 
   await page.getByRole('textbox', { name: 'Mobile Number' }).click();
-  await page.getByRole('textbox', { name: 'Mobile Number' }).fill('4209211999');
+  await page.getByRole('textbox', { name: 'Mobile Number' }).fill('7000000003');
   await page.getByRole('button', { name: 'Login' }).click();
 
   const dialogLoginButton = page.locator('div[role="dialog"] button', { hasText: 'Login' });
